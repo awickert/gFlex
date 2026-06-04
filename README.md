@@ -1,3 +1,13 @@
+> **Development branch — iterative FD solver research**
+>
+> This branch exists to prototype and benchmark an iterative finite-difference
+> solver for gFlex.  The iterative solver was removed from `master` in v2.0.0
+> because it was not reliable enough for production use.  Work here focuses on
+> an FFT-preconditioned Krylov solver (LGMRES) as a faster alternative to the
+> direct sparse-LU factorization for large grids.  This branch is kept so that
+> the research can be resumed and eventually merged back into `master` when the
+> solver is robust.  **Do not use this branch for production runs.**
+
 [![CSDMS Component][csdms_badge]][csdms_gflex] [![DOI][doi_badge]][doi_link] [![Test][test_badge]][test_workflow]
 
 # gFlex
