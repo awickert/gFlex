@@ -1,5 +1,40 @@
 # Release Notes
 
+## [Unreleased]
+
+### Bug fixes
+
+- Fixed 2-D FD load-proximity guard wavelength: the finite-difference guard
+  warns when a load lies within one flexural wavelength of a
+  ``zero_displacement_zero_slope`` boundary, but computed that wavelength from
+  the 1-D flexural parameter α₁D = (4D/Δρg)^0.25 instead of the 2-D parameter
+  α₂D = (D/Δρg)^0.25 (α₁D ≈ √2 × α₂D).  Because ``pad_domain()`` pads by the
+  2-D wavelength, the guard demanded ~41 % more clearance than a 2-D plate
+  warrants and could fire even on a correctly padded domain.  The guard now
+  derives its wavelength from ``flexural_wavelengths()`` (2-D), matching the
+  padding utilities.  (The same 1-D-vs-2-D confusion as the 2.0.0b2 FFT
+  zero-padding fix, in a different code path; ``flexural_wavelengths()`` now
+  also accepts an array of Te so the per-cell guard can share it.)
+- Corrected the flexural-parameter label in ``calc_max_flexural_wavelength``:
+  `F2D` used the 1-D formula while calling it the 2-D parameter (now α₂D, for
+  the 2-D model); `F1D`'s comment mislabelled its correct 1-D parameter as 2-D.
+  Debug-log path only; no change to solver results.
+
+### Documentation
+
+- Added a minimal Greenland teaching example under ``examples/``: pre-built
+  ice-load and elastic-thickness grids with the ``preprocess_greenland.py``
+  script that builds them, a ``greenland.yaml`` configuration plus a
+  three-line ``run_greenland.py`` launcher, and a Python-only
+  ``greenland_script.py`` — each producing gFlex's standard load and
+  deflection plot.  ``examples/README.md`` orients users to the config-file
+  and in-script workflows.
+
+### Tests
+
+- 525 tests passing (up from 523 in 2.0.0b2), adding two regression tests that
+  pin the 2-D proximity guard to the 2-D flexural wavelength.
+
 ## [2.0.0b2] - 2026-07-02
 
 ### Breaking changes
